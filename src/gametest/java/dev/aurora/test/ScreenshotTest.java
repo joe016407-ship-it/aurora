@@ -21,7 +21,7 @@ public class ScreenshotTest implements FabricClientGameTest {
             context.waitTicks(60);
             context.takeScreenshot("1-hud");
 
-            context.runOnClient(o -> o.setPerspective(Perspective.THIRD_PERSON_BACK));
+            context.runOnClient(mc -> mc.options.setPerspective(Perspective.THIRD_PERSON_BACK));
             context.getInput().holdKey(o -> o.forwardKey);
             context.getInput().holdKey(o -> o.jumpKey);
             context.waitTicks(25);
