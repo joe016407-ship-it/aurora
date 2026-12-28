@@ -1,0 +1,81 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+
+> Task :compileJava
+/home/runner/work/aurora/aurora/src/main/java/dev/aurora/Aurora.java:63: error: cannot find symbol
+    static final Random R = new Random();
+                 ^
+  symbol:   class Random
+  location: class Aurora
+/home/runner/work/aurora/aurora/src/main/java/dev/aurora/ChestView.java:28: error: cannot find symbol
+        Gui.round(c, x - 8, y - 20, 178, 82, 8, 0xF00E0D16);
+           ^
+  symbol:   method round(DrawContext,int,int,int,int,int,int)
+  location: class Gui
+/home/runner/work/aurora/aurora/src/main/java/dev/aurora/ChestView.java:29: error: cannot find symbol
+        Gui.rainbow(c, items.isEmpty() ? "Empty (or not saved in file)" : "Container", x, y - 13);
+           ^
+  symbol:   method rainbow(DrawContext,items.isEm[...]iner",int,int)
+  location: class Gui
+/home/runner/work/aurora/aurora/src/main/java/dev/aurora/Aurora.java:63: error: cannot find symbol
+    static final Random R = new Random();
+                                ^
+  symbol:   class Random
+  location: class Aurora
+4 errors
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/aurora/aurora/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/aurora/aurora/src/main/java/dev/aurora/Aurora.java:63: error: cannot find symbol
+      static final Random R = new Random();
+                   ^
+    symbol:   class Random
+    location: class Aurora
+  /home/runner/work/aurora/aurora/src/main/java/dev/aurora/ChestView.java:28: error: cannot find symbol
+          Gui.round(c, x - 8, y - 20, 178, 82, 8, 0xF00E0D16);
+             ^
+    symbol:   method round(DrawContext,int,int,int,int,int,int)
+    location: class Gui
+  /home/runner/work/aurora/aurora/src/main/java/dev/aurora/ChestView.java:29: error: cannot find symbol
+          Gui.rainbow(c, items.isEmpty() ? "Empty (or not saved in file)" : "Container", x, y - 13);
+             ^
+    symbol:   method rainbow(DrawContext,items.isEm[...]iner",int,int)
+    location: class Gui
+  /home/runner/work/aurora/aurora/src/main/java/dev/aurora/Aurora.java:63: error: cannot find symbol
+      static final Random R = new Random();
+                                  ^
+    symbol:   class Random
+    location: class Aurora
+  4 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 39s
+1 actionable task: 1 executed
