@@ -1,0 +1,3 @@
+{"schemaVersion":1,"id":"aurora","version":"1.0.0","name":"Aurora","environment":"client",
+"entrypoints":{"client":["dev.aurora.Aurora"]},"mixins":["aurora.mixins.json"],
+"depends":{"fabricloader":">=0.18","minecraft":"1.21.11","fabric-api":"*"}}
