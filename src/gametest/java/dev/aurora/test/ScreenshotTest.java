@@ -18,24 +18,39 @@ public class ScreenshotTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getClientWorld().waitForChunksRender();
-            context.waitTicks(60);
-            context.takeScreenshot("1-hud");
+            context.runOnClient(mc -> { mc.player.setYaw(0); mc.player.setPitch(-28); });
+            context.waitTicks(80);
+            context.takeScreenshot("1-sky");
+
+            world.getServer().runCommand("execute at @p run summon minecraft:husk ~ ~ ~2.5 {NoAI:1b}");
+            world.getServer().runCommand("execute at @p run setblock ~2 ~ ~4 minecraft:chest");
+            context.runOnClient(mc -> {
+                mc.player.setPitch(8);
+                dev.aurora.Aurora.Mod.STORAGE.on = true;
+            });
+            context.waitTicks(20);
+            context.getInput().pressKey(o -> o.attackKey);
+            context.waitTicks(4);
+            context.takeScreenshot("2-combat");
 
             context.runOnClient(mc -> mc.options.setPerspective(Perspective.THIRD_PERSON_BACK));
-            context.getInput().holdKey(o -> o.forwardKey);
+            context.getInput().holdKey(o -> o.backKey);
+            context.getInput().holdKey(o -> o.rightKey);
+            context.waitTicks(20);
             context.getInput().holdKey(o -> o.jumpKey);
-            context.waitTicks(25);
-            context.takeScreenshot("2-effects");
-            context.getInput().releaseKey(o -> o.forwardKey);
+            context.waitTicks(5);
+            context.takeScreenshot("3-movement");
+            context.getInput().releaseKey(o -> o.backKey);
+            context.getInput().releaseKey(o -> o.rightKey);
             context.getInput().releaseKey(o -> o.jumpKey);
             context.waitTicks(30);
 
-            context.setScreen(() -> new Gui(0));
-            context.waitTicks(20);
-            context.takeScreenshot("3-menu-visual");
-            context.setScreen(() -> new Gui(1));
-            context.waitTicks(20);
-            context.takeScreenshot("4-menu-cheats");
+            for (int page = 0; page < 3; page++) {
+                int id = page;
+                context.setScreen(() -> new Gui(id));
+                context.waitTicks(15);
+                context.takeScreenshot("4-menu-" + page);
+            }
             context.setScreen(() -> null);
 
             context.runOnClient(mc -> {

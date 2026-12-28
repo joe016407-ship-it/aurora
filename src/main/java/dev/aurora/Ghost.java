@@ -31,7 +31,8 @@ public class Ghost {
     private static final Map<BlockPos, Map<Integer, ItemStack>> containers = new HashMap<>();
     private static Vec3d home;
     private static float health;
-    private static boolean fly, couldFly, wasFlying;
+    static boolean fly;
+    private static boolean couldFly, wasFlying;
 
     public static boolean blocks(Packet<?> p) {
         if (!active || p.getPacketType().side() != NetworkSide.SERVERBOUND) return false;

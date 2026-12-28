@@ -1,1 +1,1 @@
-{"required":true,"package":"dev.aurora.mixin","compatibilityLevel":"JAVA_21","client":["ConnectionMixin","ClientMixin","PlayHandlerMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"dev.aurora.mixin","compatibilityLevel":"JAVA_21","client":["ConnectionMixin","ClientMixin","PlayHandlerMixin","RenderMixin"],"injectors":{"defaultRequire":1}}
